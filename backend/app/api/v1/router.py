@@ -8,7 +8,6 @@ from app.api.v1 import (
     health,
     incidents,
     notifications,
-    predictions,
     traffic,
 )
 
@@ -19,5 +18,4 @@ api_v1_router.include_router(auth.router)
 api_v1_router.include_router(dashboard.router)
 api_v1_router.include_router(traffic.router)
 api_v1_router.include_router(incidents.router)
-api_v1_router.include_router(predictions.router)
 api_v1_router.include_router(notifications.router)

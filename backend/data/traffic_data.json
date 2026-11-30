@@ -1,94 +1,270 @@
 {
   "version": 1,
-  "updated_at": "2026-11-30T15:10:16.482433+00:00",
+  "updated_at": "2026-11-30T15:37:54.251674+00:00",
   "items": [
     {
-      "id": "d89d38cb-98dc-4f00-9123-c5e1e4996104",
+      "id": "dff4d79d-15df-433e-a980-57942cfebde1",
       "location_id": "f74a51a1-494f-43e3-a37a-03f157cd8fe9",
-      "vehicle_count": 2050,
-      "avg_speed_kmh": 21.5,
-      "congestion_pct": 77.98,
+      "vehicle_count": 1488,
+      "avg_speed_kmh": 31.0,
+      "congestion_pct": 62.0,
+      "congestion_level": "Medium",
+      "weather_condition": "Clear",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T14:52:54.220489Z"
+    },
+    {
+      "id": "752c461e-3e3e-4a0c-b7c1-35cc1d6ec2c7",
+      "location_id": "f74a51a1-494f-43e3-a37a-03f157cd8fe9",
+      "vehicle_count": 1704,
+      "avg_speed_kmh": 26.0,
+      "congestion_pct": 71.0,
       "congestion_level": "High",
       "weather_condition": "Clear",
       "data_source": "simulated",
-      "recorded_at": "2026-11-30T14:30:16.439135Z"
+      "recorded_at": "2026-11-30T15:07:54.220489Z"
     },
     {
-      "id": "2189be19-0e14-4b23-8426-56bcd70e4f89",
+      "id": "e9dd55ed-efe9-4f19-a3ff-766825a5faa7",
+      "location_id": "f74a51a1-494f-43e3-a37a-03f157cd8fe9",
+      "vehicle_count": 2040,
+      "avg_speed_kmh": 21.5,
+      "congestion_pct": 85.0,
+      "congestion_level": "High",
+      "weather_condition": "Clear",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T15:22:54.220489Z"
+    },
+    {
+      "id": "6a500e39-4c59-411f-ab4a-4e0cafae65d8",
       "location_id": "8b7b7eac-3bbe-47d6-9383-f8d59760f09a",
-      "vehicle_count": 1720,
-      "avg_speed_kmh": 28.0,
-      "congestion_pct": 69.48,
+      "vehicle_count": 1188,
+      "avg_speed_kmh": 35.0,
+      "congestion_pct": 54.0,
       "congestion_level": "Medium",
       "weather_condition": "Cloudy",
       "data_source": "simulated",
-      "recorded_at": "2026-11-30T14:35:16.439135Z"
+      "recorded_at": "2026-11-30T14:52:54.220489Z"
     },
     {
-      "id": "69f7a7d7-09de-4da0-9e3a-82337bcf053d",
+      "id": "1eb84037-2df3-4647-82bc-369844c6989c",
+      "location_id": "8b7b7eac-3bbe-47d6-9383-f8d59760f09a",
+      "vehicle_count": 1452,
+      "avg_speed_kmh": 30.5,
+      "congestion_pct": 66.0,
+      "congestion_level": "Medium",
+      "weather_condition": "Cloudy",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T15:07:54.220489Z"
+    },
+    {
+      "id": "4c58676a-d200-4604-8955-c96c9215fc49",
+      "location_id": "8b7b7eac-3bbe-47d6-9383-f8d59760f09a",
+      "vehicle_count": 1716,
+      "avg_speed_kmh": 28.0,
+      "congestion_pct": 78.0,
+      "congestion_level": "High",
+      "weather_condition": "Cloudy",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T15:22:54.220489Z"
+    },
+    {
+      "id": "c6496173-b9a5-40a7-8982-4d87942d8bab",
       "location_id": "b6c2e2c7-fe8e-4489-8c07-13daab283e5b",
-      "vehicle_count": 2350,
-      "avg_speed_kmh": 16.0,
-      "congestion_pct": 82.55,
+      "vehicle_count": 1924,
+      "avg_speed_kmh": 22.0,
+      "congestion_pct": 74.0,
       "congestion_level": "High",
       "weather_condition": "Clear",
       "data_source": "simulated",
-      "recorded_at": "2026-11-30T14:40:16.439135Z"
+      "recorded_at": "2026-11-30T14:52:54.220489Z"
     },
     {
-      "id": "d3a980dd-a3e4-44fe-b02d-09af86c388af",
+      "id": "b3f21a3c-c7e4-4141-adab-41c9f236c084",
+      "location_id": "b6c2e2c7-fe8e-4489-8c07-13daab283e5b",
+      "vehicle_count": 2132,
+      "avg_speed_kmh": 18.5,
+      "congestion_pct": 82.0,
+      "congestion_level": "High",
+      "weather_condition": "Clear",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T15:07:54.220489Z"
+    },
+    {
+      "id": "4cfa3a2a-ba6c-4f09-87a3-e9f8aa6b0f34",
+      "location_id": "b6c2e2c7-fe8e-4489-8c07-13daab283e5b",
+      "vehicle_count": 2340,
+      "avg_speed_kmh": 16.0,
+      "congestion_pct": 90.0,
+      "congestion_level": "High",
+      "weather_condition": "Clear",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T15:22:54.220489Z"
+    },
+    {
+      "id": "0543771a-2711-43ea-bd97-6daea5242224",
       "location_id": "112633c7-fc6c-41c5-b376-169d7e0699b2",
-      "vehicle_count": 1320,
-      "avg_speed_kmh": 26.5,
-      "congestion_pct": 64.12,
+      "vehicle_count": 864,
+      "avg_speed_kmh": 34.0,
+      "congestion_pct": 48.0,
+      "congestion_level": "Medium",
+      "weather_condition": "Cloudy",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T14:52:54.220489Z"
+    },
+    {
+      "id": "0bc3fbab-7e75-43ab-9f1d-d711d69cafca",
+      "location_id": "112633c7-fc6c-41c5-b376-169d7e0699b2",
+      "vehicle_count": 1098,
+      "avg_speed_kmh": 29.0,
+      "congestion_pct": 61.0,
       "congestion_level": "Medium",
       "weather_condition": "Rain",
       "data_source": "simulated",
-      "recorded_at": "2026-11-30T14:45:16.439135Z"
+      "recorded_at": "2026-11-30T15:07:54.220489Z"
     },
     {
-      "id": "a38b53a5-b7d7-4d21-a6e0-e039daf1c74b",
+      "id": "b94c7d8f-b786-45cb-ac75-abf4c21aed52",
+      "location_id": "112633c7-fc6c-41c5-b376-169d7e0699b2",
+      "vehicle_count": 1314,
+      "avg_speed_kmh": 26.5,
+      "congestion_pct": 73.0,
+      "congestion_level": "High",
+      "weather_condition": "Rain",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T15:22:54.220489Z"
+    },
+    {
+      "id": "1c453122-5ec8-4ef9-ac14-4ee8f181159d",
+      "location_id": "a021bd5a-fb90-488f-a868-645c19e2500d",
+      "vehicle_count": 680,
+      "avg_speed_kmh": 41.0,
+      "congestion_pct": 34.0,
+      "congestion_level": "Low",
+      "weather_condition": "Clear",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T14:52:54.220489Z"
+    },
+    {
+      "id": "a76d8137-cb85-420a-b470-e965dff04a94",
+      "location_id": "a021bd5a-fb90-488f-a868-645c19e2500d",
+      "vehicle_count": 840,
+      "avg_speed_kmh": 38.5,
+      "congestion_pct": 42.0,
+      "congestion_level": "Medium",
+      "weather_condition": "Clear",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T15:07:54.220489Z"
+    },
+    {
+      "id": "f5f0cc81-d883-4c75-ae6e-3845d8c20390",
       "location_id": "a021bd5a-fb90-488f-a868-645c19e2500d",
       "vehicle_count": 1080,
       "avg_speed_kmh": 36.0,
-      "congestion_pct": 44.9,
+      "congestion_pct": 54.0,
       "congestion_level": "Medium",
       "weather_condition": "Clear",
       "data_source": "simulated",
-      "recorded_at": "2026-11-30T14:50:16.439135Z"
+      "recorded_at": "2026-11-30T15:22:54.220489Z"
     },
     {
-      "id": "b6ccd218-fcaf-4250-acc1-911713fec327",
+      "id": "a46cc597-ecea-4f5c-9430-8b996872db91",
       "location_id": "e0a2aeb7-6ff0-4ef2-bf0e-ff0bb06dcc32",
-      "vehicle_count": 1590,
-      "avg_speed_kmh": 31.0,
-      "congestion_pct": 66.13,
+      "vehicle_count": 1092,
+      "avg_speed_kmh": 37.0,
+      "congestion_pct": 52.0,
       "congestion_level": "Medium",
       "weather_condition": "Cloudy",
       "data_source": "simulated",
-      "recorded_at": "2026-11-30T14:55:16.439135Z"
+      "recorded_at": "2026-11-30T14:52:54.220489Z"
     },
     {
-      "id": "ee7aea00-b301-4f74-a781-8b0836685a27",
-      "location_id": "134350a7-86c2-44c5-b49d-495a52b6f9a7",
-      "vehicle_count": 1490,
-      "avg_speed_kmh": 14.5,
-      "congestion_pct": 79.28,
-      "congestion_level": "High",
-      "weather_condition": "Clear",
+      "id": "9402774c-b21a-4683-af58-9431d328ecc6",
+      "location_id": "e0a2aeb7-6ff0-4ef2-bf0e-ff0bb06dcc32",
+      "vehicle_count": 1365,
+      "avg_speed_kmh": 33.0,
+      "congestion_pct": 65.0,
+      "congestion_level": "Medium",
+      "weather_condition": "Cloudy",
       "data_source": "simulated",
-      "recorded_at": "2026-11-30T15:00:16.439135Z"
+      "recorded_at": "2026-11-30T15:07:54.220489Z"
     },
     {
-      "id": "d32de54a-2198-4188-9eda-e0914570700f",
-      "location_id": "fb3f808d-007f-4714-abd5-2ccbe6dc89c6",
-      "vehicle_count": 1150,
-      "avg_speed_kmh": 46.0,
-      "congestion_pct": 42.73,
+      "id": "bab7f4ac-8338-4658-9260-9430cf4ac8cf",
+      "location_id": "e0a2aeb7-6ff0-4ef2-bf0e-ff0bb06dcc32",
+      "vehicle_count": 1596,
+      "avg_speed_kmh": 31.0,
+      "congestion_pct": 76.0,
+      "congestion_level": "High",
+      "weather_condition": "Cloudy",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T15:22:54.220489Z"
+    },
+    {
+      "id": "7ac82839-547f-4121-b3b2-2f971e5ca859",
+      "location_id": "134350a7-86c2-44c5-b49d-495a52b6f9a7",
+      "vehicle_count": 1173,
+      "avg_speed_kmh": 19.0,
+      "congestion_pct": 69.0,
       "congestion_level": "Medium",
       "weather_condition": "Clear",
       "data_source": "simulated",
-      "recorded_at": "2026-11-30T15:05:16.439135Z"
+      "recorded_at": "2026-11-30T14:52:54.220489Z"
+    },
+    {
+      "id": "6b74d57f-e7dc-49f1-abd3-0283edcc913d",
+      "location_id": "134350a7-86c2-44c5-b49d-495a52b6f9a7",
+      "vehicle_count": 1343,
+      "avg_speed_kmh": 16.5,
+      "congestion_pct": 79.0,
+      "congestion_level": "High",
+      "weather_condition": "Clear",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T15:07:54.220489Z"
+    },
+    {
+      "id": "19d2f3a7-c704-4594-b52f-4c731011376a",
+      "location_id": "134350a7-86c2-44c5-b49d-495a52b6f9a7",
+      "vehicle_count": 1496,
+      "avg_speed_kmh": 14.5,
+      "congestion_pct": 88.0,
+      "congestion_level": "High",
+      "weather_condition": "Clear",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T15:22:54.220489Z"
+    },
+    {
+      "id": "ced36073-9ea4-4e06-8d01-9367cc9ef48a",
+      "location_id": "fb3f808d-007f-4714-abd5-2ccbe6dc89c6",
+      "vehicle_count": 713,
+      "avg_speed_kmh": 52.0,
+      "congestion_pct": 31.0,
+      "congestion_level": "Low",
+      "weather_condition": "Clear",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T14:52:54.220489Z"
+    },
+    {
+      "id": "a3d25250-e542-4b4d-bab1-1b74441b71d7",
+      "location_id": "fb3f808d-007f-4714-abd5-2ccbe6dc89c6",
+      "vehicle_count": 874,
+      "avg_speed_kmh": 49.0,
+      "congestion_pct": 38.0,
+      "congestion_level": "Low",
+      "weather_condition": "Clear",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T15:07:54.220489Z"
+    },
+    {
+      "id": "91277cdf-3b8b-456d-b940-6e10313494d7",
+      "location_id": "fb3f808d-007f-4714-abd5-2ccbe6dc89c6",
+      "vehicle_count": 1150,
+      "avg_speed_kmh": 46.0,
+      "congestion_pct": 50.0,
+      "congestion_level": "Medium",
+      "weather_condition": "Clear",
+      "data_source": "simulated",
+      "recorded_at": "2026-11-30T15:22:54.220489Z"
     }
   ]
 }

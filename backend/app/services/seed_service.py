@@ -8,7 +8,6 @@ from app.config import Settings
 from app.schemas import (
     IncidentRecord,
     NotificationRecord,
-    PredictionRecord,
     TrafficLocationRecord,
     TrafficReadingRecord,
     UserRecord,
@@ -93,16 +92,16 @@ CHENNAI_LOCATIONS = [
     },
 ]
 
-# Sample simulated readings indexed by corridor code: (vehicle_count, avg_speed_kmh, weather)
-_INITIAL_READINGS = {
-    "CHN-ANNA": (2050, 21.5, "Clear"),
-    "CHN-OMR": (1720, 28.0, "Cloudy"),
-    "CHN-KOY": (2350, 16.0, "Clear"),
-    "CHN-VEL": (1320, 26.5, "Rain"),
-    "CHN-ADY": (1080, 36.0, "Clear"),
-    "CHN-POR": (1590, 31.0, "Cloudy"),
-    "CHN-PAR": (1490, 14.5, "Clear"),
-    "CHN-TAM": (1150, 46.0, "Clear"),
+# Multi-interval simulated history per corridor: list of (load_ratio, speed_kmh, weather)
+_INITIAL_HISTORY = {
+    "CHN-ANNA": [(0.62, 31.0, "Clear"), (0.71, 26.0, "Clear"), (0.85, 21.5, "Clear")],
+    "CHN-OMR": [(0.54, 35.0, "Cloudy"), (0.66, 30.5, "Cloudy"), (0.78, 28.0, "Cloudy")],
+    "CHN-KOY": [(0.74, 22.0, "Clear"), (0.82, 18.5, "Clear"), (0.90, 16.0, "Clear")],
+    "CHN-VEL": [(0.48, 34.0, "Cloudy"), (0.61, 29.0, "Rain"), (0.73, 26.5, "Rain")],
+    "CHN-ADY": [(0.34, 41.0, "Clear"), (0.42, 38.5, "Clear"), (0.54, 36.0, "Clear")],
+    "CHN-POR": [(0.52, 37.0, "Cloudy"), (0.65, 33.0, "Cloudy"), (0.76, 31.0, "Cloudy")],
+    "CHN-PAR": [(0.69, 19.0, "Clear"), (0.79, 16.5, "Clear"), (0.88, 14.5, "Clear")],
+    "CHN-TAM": [(0.31, 52.0, "Clear"), (0.38, 49.0, "Clear"), (0.50, 46.0, "Clear")],
 }
 
 
@@ -148,31 +147,37 @@ def seed_initial_data(storage: StorageRegistry, settings: Settings) -> None:
 
     loc_by_code = {loc.code: loc for loc in locations}
 
-    # 3. Seed initial simulated traffic readings
+    # 3. Seed historical simulated traffic readings using rule-based thresholds
     if storage.traffic_data.count() == 0 and loc_by_code:
         readings = []
-        for idx, (code, (vehicles, speed, weather)) in enumerate(_INITIAL_READINGS.items()):
+        for code, series in _INITIAL_HISTORY.items():
             loc = loc_by_code.get(code)
             if not loc:
                 continue
-            pct = compute_congestion_pct(
-                vehicle_count=vehicles,
-                road_capacity=loc.road_capacity,
-                avg_speed_kmh=speed,
-                speed_limit_kmh=loc.speed_limit_kmh,
-            )
-            readings.append(
-                TrafficReadingRecord(
-                    location_id=loc.id,
+            for step_idx, (load_ratio, speed, weather) in enumerate(series):
+                vehicles = int(round(loc.road_capacity * load_ratio))
+                pct = compute_congestion_pct(
                     vehicle_count=vehicles,
-                    avg_speed_kmh=speed,
-                    congestion_pct=pct,
-                    congestion_level=classify_congestion(pct),
-                    weather_condition=weather,
-                    data_source="simulated",
-                    recorded_at=now - timedelta(minutes=5 * (len(_INITIAL_READINGS) - idx)),
+                    road_capacity=loc.road_capacity,
                 )
-            )
+                level = classify_congestion(
+                    pct,
+                    low_max_pct=settings.congestion_low_max_pct,
+                    medium_max_pct=settings.congestion_medium_max_pct,
+                )
+                minutes_ago = (len(series) - step_idx) * 15
+                readings.append(
+                    TrafficReadingRecord(
+                        location_id=loc.id,
+                        vehicle_count=vehicles,
+                        avg_speed_kmh=speed,
+                        congestion_pct=pct,
+                        congestion_level=level,
+                        weather_condition=weather,
+                        data_source="simulated",
+                        recorded_at=now - timedelta(minutes=minutes_ago),
+                    )
+                )
         storage.traffic_data.replace_all(readings)
 
     # 4. Seed sample Chennai incidents
@@ -274,38 +279,8 @@ def seed_initial_data(storage: StorageRegistry, settings: Settings) -> None:
                     category="high_congestion",
                     severity="warning",
                     title="High Congestion: Anna Salai - Guindy Flyover",
-                    message="Simulated telemetry indicates peak-hour congestion above 75%.",
+                    message="Simulated telemetry indicates peak-hour congestion above 70% capacity threshold.",
                     created_at=now - timedelta(minutes=25),
                 ),
             ]
         )
-
-    # 6. Seed initial prediction history records
-    if storage.prediction_history.count() == 0 and loc_by_code:
-        guindy = loc_by_code.get("CHN-ANNA")
-        if guindy:
-            storage.prediction_history.replace_all(
-                [
-                    PredictionRecord(
-                        location_id=guindy.id,
-                        location_name=guindy.name,
-                        horizon_minutes=horizon,
-                        predicted_level="High",
-                        predicted_congestion_pct=pct,
-                        confidence_score=conf,
-                        input_features={
-                            "location_id": guindy.id,
-                            "hour": 18,
-                            "day_of_week": 0,
-                            "vehicle_count": 2050,
-                            "avg_speed_kmh": 21.5,
-                            "historical_congestion": 74.0,
-                            "weather_condition": "Clear",
-                        },
-                        model_version="baseline-heuristic-v0",
-                        is_baseline_fallback=True,
-                        created_at=now - timedelta(minutes=10),
-                    )
-                    for horizon, pct, conf in ((15, 76.4, 0.78), (30, 77.9, 0.71), (60, 79.5, 0.64))
-                ]
-            )

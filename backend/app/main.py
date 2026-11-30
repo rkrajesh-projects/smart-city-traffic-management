@@ -43,8 +43,8 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         title=settings.app_name,
         version=settings.app_version,
         description=(
-            "REST API for the Smart City Traffic Congestion Prediction and Incident "
-            "Management System (Chennai demo, concurrency-safe JSON file storage)."
+            "REST API for the Smart City Rule-Based Traffic Congestion Monitoring "
+            "and Incident Management System (Chennai demo, concurrency-safe JSON storage)."
         ),
         docs_url="/docs",
         redoc_url="/redoc",

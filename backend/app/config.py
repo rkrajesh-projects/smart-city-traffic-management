@@ -6,7 +6,7 @@ from typing import List
 import secrets
 import warnings
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,11 +21,10 @@ class Settings(BaseSettings):
         env_file=(str(PROJECT_ROOT / ".env"), str(BACKEND_ROOT / ".env")),
         env_file_encoding="utf-8",
         extra="ignore",
-        protected_namespaces=("settings_",),
     )
 
     app_name: str = "Smart City Traffic Management API"
-    app_version: str = "2.0.0"
+    app_version: str = "2.1.0"
     app_env: str = "development"
     debug: bool = True
     api_v1_prefix: str = "/api/v1"
@@ -38,32 +37,36 @@ class Settings(BaseSettings):
     data_dir: Path = Field(default=BACKEND_ROOT / "data")
     storage_lock_timeout_seconds: float = 10.0
 
+    # Configurable rule-based congestion classification thresholds (%)
+    congestion_low_max_pct: float = Field(default=40.0, gt=0.0, lt=100.0)
+    congestion_medium_max_pct: float = Field(default=70.0, gt=0.0, le=100.0)
+
     # JWT Security
     jwt_secret_key: str = ""
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
 
-    # Optional development seed bootstrap accounts (never hardcoded real credentials)
+    # Optional development seed bootstrap accounts
     initial_admin_email: str = "admin@smartcity-chennai.local"
     initial_admin_password: str = ""
     initial_operator_email: str = "operator@smartcity-chennai.local"
     initial_operator_password: str = ""
 
-    # Machine Learning artifact paths (used in Phase 4+)
-    model_artifact_path: Path = Field(
-        default=PROJECT_ROOT / "ml-model" / "artifacts" / "congestion_model.joblib"
-    )
-    model_metadata_path: Path = Field(
-        default=PROJECT_ROOT / "ml-model" / "artifacts" / "model_metrics.json"
-    )
-
-    @field_validator("data_dir", "model_artifact_path", "model_metadata_path", mode="before")
+    @field_validator("data_dir", mode="before")
     @classmethod
     def _resolve_relative_path(cls, value: str | Path) -> Path:
         path = Path(value)
         if not path.is_absolute():
             return (PROJECT_ROOT / path).resolve()
         return path
+
+    @model_validator(mode="after")
+    def _validate_thresholds(self) -> "Settings":
+        if self.congestion_low_max_pct >= self.congestion_medium_max_pct:
+            raise ValueError(
+                "congestion_low_max_pct must be strictly less than congestion_medium_max_pct."
+            )
+        return self
 
     @property
     def cors_origin_list(self) -> List[str]:
@@ -78,7 +81,6 @@ class Settings(BaseSettings):
             raise RuntimeError(
                 "JWT_SECRET_KEY must be set to a strong secret in production."
             )
-        # Generate a process-local random secret for local dev/testing when .env isn't customized
         if not hasattr(self, "_ephemeral_jwt_secret"):
             object.__setattr__(self, "_ephemeral_jwt_secret", secrets.token_hex(32))
             warnings.warn(

@@ -9,9 +9,9 @@ import { IncidentsPage } from './pages/IncidentsPage';
 import { LoginPage } from './pages/LoginPage';
 import { MonitoringPage } from './pages/MonitoringPage';
 import { NotificationsPage } from './pages/NotificationsPage';
-import { PredictionsPage } from './pages/PredictionsPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { TrafficMapPage } from './pages/TrafficMapPage';
+import { TrafficTrendsPage } from './pages/TrafficTrendsPage';
 
 export function AppRoutes() {
   return (
@@ -31,7 +31,8 @@ export function AppRoutes() {
         <Route path="monitoring" element={<MonitoringPage />} />
         <Route path="map" element={<TrafficMapPage />} />
         <Route path="incidents" element={<IncidentsPage />} />
-        <Route path="predictions" element={<PredictionsPage />} />
+        <Route path="trends" element={<TrafficTrendsPage />} />
+        <Route path="predictions" element={<Navigate to="/trends" replace />} />
         <Route path="notifications" element={<NotificationsPage />} />
       </Route>
 

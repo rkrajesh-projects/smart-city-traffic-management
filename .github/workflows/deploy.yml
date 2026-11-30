@@ -1,0 +1,64 @@
+name: Deploy to AWS EC2
+
+on:
+  workflow_run:
+    workflows: ["CI Pipeline"]
+    types:
+      - completed
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: SSH Deploy to AWS EC2
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: Verify required deployment secrets exist
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          if [ -z "$EC2_HOST" ] || [ -z "$EC2_USER" ] || [ -z "$EC2_SSH_KEY" ]; then
+            echo "Missing EC2_HOST, EC2_USER, or EC2_SSH_KEY repository secret."
+            exit 1
+          fi
+
+      - name: Deploy stack over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            APP_DIR="/opt/smart-city-traffic-management"
+            if [ ! -d "$APP_DIR" ]; then
+              sudo mkdir -p "$APP_DIR"
+              sudo chown -R "$USER:$USER" "$APP_DIR"
+              git clone https://github.com/ramesh304mit-afk/smart-city-traffic-management.git "$APP_DIR"
+            fi
+            cd "$APP_DIR"
+            git fetch origin main
+            git checkout main
+            git reset --hard origin/main
+
+            cat << 'EOF' | sed 's/^[[:space:]]*//' > .env
+            APP_ENV=production
+            DEBUG=false
+            DATA_DIR=/app/data
+            CONGESTION_LOW_MAX_PCT=40.0
+            CONGESTION_MEDIUM_MAX_PCT=70.0
+            JWT_SECRET_KEY=${{ secrets.JWT_SECRET_KEY }}
+            INITIAL_ADMIN_EMAIL=${{ secrets.INITIAL_ADMIN_EMAIL }}
+            INITIAL_ADMIN_PASSWORD=${{ secrets.INITIAL_ADMIN_PASSWORD }}
+            GF_SECURITY_ADMIN_USER=${{ secrets.GF_SECURITY_ADMIN_USER }}
+            GF_SECURITY_ADMIN_PASSWORD=${{ secrets.GF_SECURITY_ADMIN_PASSWORD }}
+            EOF
+            chmod 600 .env
+
+            docker compose up -d --build --remove-orphans
+            sleep 10
+            curl -fsS http://127.0.0.1:8000/health
+            curl -fsS http://127.0.0.1/healthz

@@ -1,0 +1,38 @@
+groups:
+  - name: smart_traffic_api_alerts
+    rules:
+      - alert: BackendApiDown
+        expr: up{job="smart-traffic-backend"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Smart Traffic FastAPI backend is unreachable"
+          description: "Prometheus cannot scrape backend:8000/metrics for over 1 minute."
+
+      - alert: HighHttpErrorRate
+        expr: |
+          (
+            sum(rate(smart_traffic_http_requests_total{status_code=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(smart_traffic_http_requests_total[5m])), 0.001)
+          ) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "HTTP 5xx error rate exceeded 5%"
+          description: "More than 5% of FastAPI requests returned 5xx errors in the last 5 minutes."
+
+      - alert: HighApiLatencyP95
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(smart_traffic_http_request_duration_seconds_bucket[5m])) by (le)
+          ) > 0.5
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "FastAPI p95 latency above 500ms"
+          description: "95th percentile request latency exceeded 0.5s."

@@ -1,10 +1,12 @@
-"""Traffic locations CRUD and traffic telemetry monitoring endpoints."""
+"""Traffic locations CRUD and rule-based traffic monitoring endpoints."""
 
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
+from app.config import Settings, get_settings
 from app.schemas import (
+    CongestionRulesConfig,
     SimulateTrafficRequest,
     TrafficLocationCreate,
     TrafficLocationRecord,
@@ -12,11 +14,14 @@ from app.schemas import (
     TrafficLocationUpdate,
     TrafficReadingCreate,
     TrafficReadingRecord,
+    TrafficTrendsResponse,
     UserRecord,
 )
 from app.security import get_current_user, require_admin
 from app.services.traffic_service import (
     build_location_statuses,
+    build_traffic_trends,
+    get_rules_config,
     record_traffic_reading,
     simulate_corridor_readings,
 )
@@ -24,6 +29,40 @@ from app.storage.repositories import StorageRegistry, get_storage_registry
 
 
 router = APIRouter(prefix="/traffic", tags=["Traffic Monitoring"])
+
+
+@router.get(
+    "/rules",
+    response_model=CongestionRulesConfig,
+    summary="Get active rule-based congestion formula and thresholds",
+)
+def get_traffic_rules(
+    _: UserRecord = Depends(get_current_user),
+    settings: Settings = Depends(get_settings),
+) -> CongestionRulesConfig:
+    """Return configured Low / Medium / High congestion thresholds."""
+    return get_rules_config(settings)
+
+
+@router.get(
+    "/trends",
+    response_model=TrafficTrendsResponse,
+    summary="Get historical traffic readings and location-wise congestion statistics",
+)
+def get_traffic_trends(
+    location_id: Optional[str] = Query(default=None),
+    limit: int = Query(default=80, ge=1, le=500),
+    _: UserRecord = Depends(get_current_user),
+    storage: StorageRegistry = Depends(get_storage_registry),
+    settings: Settings = Depends(get_settings),
+) -> TrafficTrendsResponse:
+    """Return rule thresholds, per-location statistics, and historical readings."""
+    return build_traffic_trends(
+        storage,
+        location_id=location_id,
+        limit=limit,
+        settings=settings,
+    )
 
 
 @router.get(
@@ -188,15 +227,16 @@ def create_reading(
     payload: TrafficReadingCreate,
     _: UserRecord = Depends(require_admin),
     storage: StorageRegistry = Depends(get_storage_registry),
+    settings: Settings = Depends(get_settings),
 ) -> TrafficReadingRecord:
-    """Ingest a traffic reading and compute congestion metrics."""
+    """Ingest a traffic reading and classify congestion using rule thresholds."""
     location = storage.locations.get_by_id(payload.location_id)
     if location is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Traffic location '{payload.location_id}' not found.",
         )
-    return record_traffic_reading(storage, location, payload)
+    return record_traffic_reading(storage, location, payload, settings=settings)
 
 
 @router.post(
@@ -209,6 +249,7 @@ def simulate_readings(
     payload: SimulateTrafficRequest = SimulateTrafficRequest(),
     _: UserRecord = Depends(require_admin),
     storage: StorageRegistry = Depends(get_storage_registry),
+    settings: Settings = Depends(get_settings),
 ) -> List[TrafficReadingRecord]:
     """Generate simulated traffic readings for one or all active corridors."""
     if payload.location_id and storage.locations.get_by_id(payload.location_id) is None:
@@ -221,4 +262,5 @@ def simulate_readings(
         location_id=payload.location_id,
         weather_condition=payload.weather_condition,
         hour_override=payload.hour_override,
+        settings=settings,
     )

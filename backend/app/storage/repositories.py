@@ -1,4 +1,4 @@
-"""Central registry binding all six JSON storage collections."""
+"""Central registry binding all five JSON storage collections."""
 
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ from app.config import get_settings
 from app.schemas import (
     IncidentRecord,
     NotificationRecord,
-    PredictionRecord,
     TrafficLocationRecord,
     TrafficReadingRecord,
     UserRecord,
@@ -19,7 +18,7 @@ from app.storage.json_store import JsonStorageService
 
 
 class StorageRegistry:
-    """Provides typed JsonStorageService instances for all six JSON files."""
+    """Provides typed JsonStorageService instances for all JSON collections."""
 
     def __init__(self, data_dir: Path | str, lock_timeout: float = 10.0) -> None:
         self.data_dir = Path(data_dir).resolve()
@@ -48,21 +47,15 @@ class StorageRegistry:
             NotificationRecord,
             lock_timeout=lock_timeout,
         )
-        self.prediction_history = JsonStorageService(
-            self.data_dir / "prediction_history.json",
-            PredictionRecord,
-            lock_timeout=lock_timeout,
-        )
 
     def ensure_all_files(self) -> None:
-        """Ensure all six JSON storage files exist on disk with valid empty envelopes."""
+        """Ensure all JSON storage files exist on disk with valid empty envelopes."""
         for store in (
             self.locations,
             self.traffic_data,
             self.incidents,
             self.users,
             self.notifications,
-            self.prediction_history,
         ):
             store.ensure_initialized()
 

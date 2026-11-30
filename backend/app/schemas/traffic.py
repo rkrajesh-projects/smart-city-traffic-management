@@ -1,4 +1,4 @@
-"""Traffic location, telemetry reading, and dashboard summary schemas."""
+"""Traffic location, telemetry reading, rule thresholds, and trend schemas."""
 
 from datetime import datetime, timezone
 from typing import Dict, List, Literal, Optional
@@ -90,6 +90,57 @@ class TrafficLocationStatus(BaseModel):
     active_incidents: int = 0
 
 
+class CongestionRulesConfig(BaseModel):
+    """Active rule-based congestion calculation & threshold configuration."""
+
+    formula: str
+    low_max_pct: float
+    medium_max_pct: float
+    labels: Dict[str, str]
+
+
+class LocationCongestionStats(BaseModel):
+    """Aggregated rule-based congestion statistics for one traffic corridor."""
+
+    location_id: str
+    location_code: str
+    location_name: str
+    zone: str
+    road_capacity: int
+    readings_count: int
+    avg_congestion_pct: float
+    min_congestion_pct: float
+    max_congestion_pct: float
+    avg_speed_kmh: float
+    high_congestion_events: int
+    latest_congestion_pct: Optional[float] = None
+    latest_level: Optional[CongestionLevel] = None
+
+
+class TrafficTrendPoint(BaseModel):
+    """Historical traffic reading enriched with corridor info for trend charts."""
+
+    id: str
+    location_id: str
+    location_code: str
+    location_name: str
+    vehicle_count: int
+    avg_speed_kmh: float
+    congestion_pct: float
+    congestion_level: CongestionLevel
+    weather_condition: WeatherCondition
+    data_source: str
+    recorded_at: datetime
+
+
+class TrafficTrendsResponse(BaseModel):
+    """Historical traffic readings and location-wise congestion statistics."""
+
+    rules: CongestionRulesConfig
+    location_stats: List[LocationCongestionStats]
+    history: List[TrafficTrendPoint]
+
+
 class DashboardSummary(BaseModel):
     """Real-time aggregated dashboard metrics computed from JSON storage."""
 
@@ -101,4 +152,5 @@ class DashboardSummary(BaseModel):
     total_locations: int
     data_source_label: str = "Simulated Corridor Telemetry"
     congestion_breakdown: Dict[str, int]
+    rules: CongestionRulesConfig
     location_conditions: List[TrafficLocationStatus]

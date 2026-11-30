@@ -4,7 +4,6 @@ import {
   Activity,
   AlertOctagon,
   Bell,
-  BrainCircuit,
   LayoutDashboard,
   LogOut,
   MapPin,
@@ -13,6 +12,7 @@ import {
   Radio,
   ShieldCheck,
   Sun,
+  TrendingUp,
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -24,7 +24,7 @@ const NAV_ITEMS = [
   { to: '/monitoring', label: 'Traffic Monitoring', icon: Activity },
   { to: '/map', label: 'Interactive Map', icon: MapPin },
   { to: '/incidents', label: 'Incident Management', icon: AlertOctagon },
-  { to: '/predictions', label: 'Congestion Forecast', icon: BrainCircuit },
+  { to: '/trends', label: 'Congestion Trends', icon: TrendingUp },
   { to: '/notifications', label: 'Notifications', icon: Bell },
 ];
 

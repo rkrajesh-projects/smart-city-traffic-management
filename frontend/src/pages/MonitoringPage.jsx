@@ -18,6 +18,7 @@ export function MonitoringPage() {
   const [zoneFilter, setZoneFilter] = useState('');
   const [levelFilter, setLevelFilter] = useState('');
   const [simulating, setSimulating] = useState(false);
+  const [autoRefresh, setAutoRefresh] = useState(true);
 
   const [showAddModal, setShowAddModal] = useState(false);
   const [creating, setCreating] = useState(false);
@@ -34,8 +35,8 @@ export function MonitoringPage() {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
-  const loadLocations = useCallback(async () => {
-    setLoading(true);
+  const loadLocations = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     setError('');
     try {
       const data = await api.listLocations();
@@ -43,13 +44,19 @@ export function MonitoringPage() {
     } catch (err) {
       setError(err.message || 'Failed to fetch traffic corridors.');
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    loadLocations();
+    loadLocations(false);
   }, [loadLocations]);
+
+  useEffect(() => {
+    if (!autoRefresh) return undefined;
+    const timer = setInterval(() => loadLocations(true), 10000);
+    return () => clearInterval(timer);
+  }, [autoRefresh, loadLocations]);
 
   const zones = useMemo(
     () => Array.from(new Set(locations.map((item) => item.location.zone))).sort(),
@@ -135,7 +142,7 @@ export function MonitoringPage() {
   };
 
   if (loading) return <LoadingPanel label="Loading Chennai traffic monitoring feeds..." />;
-  if (error) return <ErrorBanner message={error} onRetry={loadLocations} />;
+  if (error) return <ErrorBanner message={error} onRetry={() => loadLocations(false)} />;
 
   return (
     <div className="space-y-6">
@@ -155,7 +162,18 @@ export function MonitoringPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
-            onClick={loadLocations}
+            onClick={() => setAutoRefresh((prev) => !prev)}
+            className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+              autoRefresh
+                ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-500'
+                : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-control-card'
+            }`}
+          >
+            {autoRefresh ? 'Live Polling: ON (10s)' : 'Live Polling: OFF'}
+          </button>
+          <button
+            type="button"
+            onClick={() => loadLocations(false)}
             className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-control-card px-3.5 py-2 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           >
             <RefreshCw className="h-3.5 w-3.5" />

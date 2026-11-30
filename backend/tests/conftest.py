@@ -25,8 +25,8 @@ def test_settings(tmp_path: Path) -> Settings:
         debug=True,
         data_dir=tmp_path / "data",
         jwt_secret_key="test-only-jwt-secret-key-at-least-32-chars",
-        model_artifact_path=tmp_path / "nonexistent" / "congestion_model.joblib",
-        model_metadata_path=tmp_path / "nonexistent" / "model_metrics.json",
+        congestion_low_max_pct=40.0,
+        congestion_medium_max_pct=70.0,
         initial_admin_password="",
         initial_operator_password="",
     )

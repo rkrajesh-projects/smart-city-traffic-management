@@ -21,7 +21,7 @@ def health_check(
     storage: StorageRegistry = Depends(get_storage_registry),
     settings: Settings = Depends(get_settings),
 ) -> Dict[str, object]:
-    """Validate that all six JSON storage files are accessible and schema-valid."""
+    """Validate that all JSON storage files are accessible and schema-valid."""
     try:
         collections = {
             "traffic_locations": storage.locations.count(),
@@ -29,7 +29,6 @@ def health_check(
             "incidents": storage.incidents.count(),
             "users": storage.users.count(),
             "notifications": storage.notifications.count(),
-            "prediction_history": storage.prediction_history.count(),
         }
     except StorageError as exc:
         raise HTTPException(

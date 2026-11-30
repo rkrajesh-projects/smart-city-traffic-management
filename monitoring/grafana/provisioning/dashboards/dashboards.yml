@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: SmartTrafficDashboards
+    orgId: 1
+    folder: Smart City Traffic
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards

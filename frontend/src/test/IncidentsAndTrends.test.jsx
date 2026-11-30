@@ -5,8 +5,8 @@ import { MemoryRouter } from 'react-router-dom';
 import { AuthProvider } from '../context/AuthContext';
 import { ToastProvider } from '../context/ToastContext';
 import { IncidentsPage } from '../pages/IncidentsPage';
-import { PredictionsPage } from '../pages/PredictionsPage';
 import { NotificationsPage } from '../pages/NotificationsPage';
+import { TrafficTrendsPage } from '../pages/TrafficTrendsPage';
 import { api } from '../services/api';
 
 vi.mock('../services/api', async (importOriginal) => {
@@ -19,9 +19,7 @@ vi.mock('../services/api', async (importOriginal) => {
       listIncidents: vi.fn(),
       listLocations: vi.fn(),
       createIncident: vi.fn(),
-      getPredictionHistory: vi.fn(),
-      getModelMetrics: vi.fn(),
-      predictCongestion: vi.fn(),
+      getTrafficTrends: vi.fn(),
       listNotifications: vi.fn(),
       markNotificationRead: vi.fn(),
       markAllNotificationsRead: vi.fn(),
@@ -38,7 +36,7 @@ function setupUser(role = 'user') {
   api.me.mockResolvedValue({ id: 'u1', full_name: 'Operator', email: 'op@example.com', role });
 }
 
-describe('Incidents, Predictions, and Notifications pages', () => {
+describe('Incidents, Rule-Based Trends, and Notifications pages', () => {
   it('submits a new incident report on IncidentsPage', async () => {
     setupUser('user');
     api.listLocations.mockResolvedValue([
@@ -85,36 +83,51 @@ describe('Incidents, Predictions, and Notifications pages', () => {
     });
   });
 
-  it('displays heuristic baseline warning and 15/30/60m forecasts on PredictionsPage', async () => {
+  it('displays rule-based thresholds, historical trends, and location statistics on TrafficTrendsPage', async () => {
     setupUser('user');
     api.listLocations.mockResolvedValue([
       {
         location: { id: 'loc-1', code: 'CHN-ANNA', name: 'Anna Salai - Guindy Flyover' },
-        latest_reading: {
-          vehicle_count: 2050,
-          avg_speed_kmh: 21.5,
-          congestion_pct: 77.9,
-          weather_condition: 'Clear',
-        },
       },
     ]);
-    api.getPredictionHistory.mockResolvedValue([]);
-    api.getModelMetrics.mockResolvedValue({
-      model_trained: false,
-      model_version: 'baseline-heuristic-v0',
-      note: 'Pre-ML baseline active until Phase 4.',
-      metrics: null,
-    });
-    api.predictCongestion.mockResolvedValueOnce({
-      location_id: 'loc-1',
-      location_name: 'Anna Salai - Guindy Flyover',
-      model_version: 'baseline-heuristic-v0',
-      is_baseline_fallback: true,
-      note: 'Pre-ML baseline estimator active.',
-      forecasts: [
-        { id: 'f1', horizon_minutes: 15, predicted_congestion_pct: 76.1, predicted_level: 'High', confidence_score: 0.78 },
-        { id: 'f2', horizon_minutes: 30, predicted_congestion_pct: 77.5, predicted_level: 'High', confidence_score: 0.71 },
-        { id: 'f3', horizon_minutes: 60, predicted_congestion_pct: 79.0, predicted_level: 'High', confidence_score: 0.64 },
+    api.getTrafficTrends.mockResolvedValue({
+      rules: {
+        formula: 'congestion_pct = min(100, round((vehicle_count / road_capacity) * 100, 2))',
+        low_max_pct: 40,
+        medium_max_pct: 70,
+        labels: { Low: '< 40%', Medium: '40% - 69.9%', High: '>= 70%' },
+      },
+      location_stats: [
+        {
+          location_id: 'loc-1',
+          location_code: 'CHN-ANNA',
+          location_name: 'Anna Salai - Guindy Flyover',
+          zone: 'South-Central',
+          road_capacity: 2400,
+          readings_count: 3,
+          avg_congestion_pct: 72.67,
+          min_congestion_pct: 62.0,
+          max_congestion_pct: 85.0,
+          avg_speed_kmh: 26.2,
+          high_congestion_events: 2,
+          latest_congestion_pct: 85.0,
+          latest_level: 'High',
+        },
+      ],
+      history: [
+        {
+          id: 'h1',
+          location_id: 'loc-1',
+          location_code: 'CHN-ANNA',
+          location_name: 'Anna Salai - Guindy Flyover',
+          vehicle_count: 2040,
+          avg_speed_kmh: 21.5,
+          congestion_pct: 85.0,
+          congestion_level: 'High',
+          weather_condition: 'Clear',
+          data_source: 'simulated',
+          recorded_at: new Date().toISOString(),
+        },
       ],
     });
 
@@ -122,23 +135,16 @@ describe('Incidents, Predictions, and Notifications pages', () => {
       <ToastProvider>
         <AuthProvider>
           <MemoryRouter>
-            <PredictionsPage />
+            <TrafficTrendsPage />
           </MemoryRouter>
         </AuthProvider>
       </ToastProvider>
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/heuristic baseline/i)).toBeInTheDocument();
-    });
-
-    const user = userEvent.setup();
-    await user.click(screen.getByRole('button', { name: /generate 15 \/ 30 \/ 60m forecast/i }));
-
-    await waitFor(() => {
-      expect(screen.getByText('+15 Minutes')).toBeInTheDocument();
-      expect(screen.getByText('+30 Minutes')).toBeInTheDocument();
-      expect(screen.getByText('+60 Minutes')).toBeInTheDocument();
+      expect(screen.getByText(/active rule-based classification thresholds/i)).toBeInTheDocument();
+      expect(screen.getByText('Anna Salai - Guindy Flyover')).toBeInTheDocument();
+      expect(screen.getByText('72.67%')).toBeInTheDocument();
     });
   });
 
@@ -150,7 +156,7 @@ describe('Incidents, Predictions, and Notifications pages', () => {
         category: 'high_congestion',
         severity: 'warning',
         title: 'High Congestion: Guindy',
-        message: 'Congestion exceeded 75%',
+        message: 'Congestion exceeded 70%',
         is_read: false,
         created_at: new Date().toISOString(),
       },

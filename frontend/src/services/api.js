@@ -147,11 +147,9 @@ export const api = {
     request(`/incidents/${id}/status`, { method: 'PATCH', body: payload }),
   deleteIncident: (id) => request(`/incidents/${id}`, { method: 'DELETE' }),
 
-  // Predictions
-  predictCongestion: (payload) =>
-    request('/predictions/predict', { method: 'POST', body: payload }),
-  getPredictionHistory: (params) => request('/predictions/history', { params }),
-  getModelMetrics: () => request('/predictions/metrics'),
+  // Rule-Based Congestion Rules & Trends
+  getTrafficRules: () => request('/traffic/rules'),
+  getTrafficTrends: (params) => request('/traffic/trends', { params }),
 
   // Notifications
   listNotifications: (params) => request('/notifications', { params }),

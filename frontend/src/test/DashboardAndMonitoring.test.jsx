@@ -17,7 +17,6 @@ vi.mock('../services/api', async (importOriginal) => {
       me: vi.fn(),
       getDashboardSummary: vi.fn(),
       listIncidents: vi.fn(),
-      getPredictionHistory: vi.fn(),
       listLocations: vi.fn(),
     },
   };
@@ -39,7 +38,7 @@ const SAMPLE_LOCATIONS = [
       id: 'r-1',
       vehicle_count: 2050,
       avg_speed_kmh: 21.5,
-      congestion_pct: 77.9,
+      congestion_pct: 85.42,
       congestion_level: 'High',
       weather_condition: 'Clear',
       data_source: 'simulated',
@@ -59,9 +58,9 @@ const SAMPLE_LOCATIONS = [
     },
     latest_reading: {
       id: 'r-2',
-      vehicle_count: 1080,
-      avg_speed_kmh: 36.0,
-      congestion_pct: 38.4,
+      vehicle_count: 680,
+      avg_speed_kmh: 41.0,
+      congestion_pct: 34.0,
       congestion_level: 'Low',
       weather_condition: 'Clear',
       data_source: 'simulated',
@@ -80,7 +79,7 @@ function setupAuth(role = 'admin') {
 }
 
 describe('Dashboard and Traffic Monitoring', () => {
-  it('renders live dashboard summary from API', async () => {
+  it('renders live dashboard summary and rule-based location table from API', async () => {
     setupAuth('user');
     api.getDashboardSummary.mockResolvedValueOnce({
       total_locations: 8,
@@ -91,10 +90,15 @@ describe('Dashboard and Traffic Monitoring', () => {
       resolved_incidents: 1,
       data_source_label: 'Simulated Corridor Telemetry',
       congestion_breakdown: { Low: 2, Medium: 3, High: 3 },
+      rules: {
+        formula: 'congestion_pct = min(100, round((vehicle_count / road_capacity) * 100, 2))',
+        low_max_pct: 40,
+        medium_max_pct: 70,
+        labels: { Low: '< 40%', Medium: '40% - 69.9%', High: '>= 70%' },
+      },
       location_conditions: SAMPLE_LOCATIONS,
     });
     api.listIncidents.mockResolvedValueOnce([]);
-    api.getPredictionHistory.mockResolvedValueOnce([]);
 
     render(
       <ToastProvider>
@@ -109,7 +113,7 @@ describe('Dashboard and Traffic Monitoring', () => {
     await waitFor(() => {
       expect(screen.getByText('12,750')).toBeInTheDocument();
       expect(screen.getByText('64.2%')).toBeInTheDocument();
-      expect(screen.getByText('Control Room Overview')).toBeInTheDocument();
+      expect(screen.getByText('Location-Wise Traffic Status')).toBeInTheDocument();
     });
   });
 
