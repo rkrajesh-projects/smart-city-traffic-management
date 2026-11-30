@@ -24,10 +24,10 @@ frontend/build/
 *.tsbuildinfo
 .eslintcache
 
-# Database & Local Storage
-*.sqlite3
-*.db
-postgres_data/
+# JSON Storage Lock & Temp Files
+backend/data/*.lock
+backend/data/*.tmp
+backend/data/*.bak
 
 # ML artifacts (raw large binaries ignored if huge; trained pipeline metadata tracked selectively)
 *.h5
