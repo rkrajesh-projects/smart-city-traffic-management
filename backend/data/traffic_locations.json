@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-30T15:10:16.466781+00:00",
+  "items": [
+    {
+      "id": "f74a51a1-494f-43e3-a37a-03f157cd8fe9",
+      "code": "CHN-ANNA",
+      "name": "Anna Salai - Guindy Flyover",
+      "zone": "South-Central",
+      "latitude": 13.0067,
+      "longitude": 80.2206,
+      "road_capacity": 2400,
+      "speed_limit_kmh": 60.0,
+      "is_active": true,
+      "created_at": "2026-11-30T15:10:16.466781Z"
+    },
+    {
+      "id": "8b7b7eac-3bbe-47d6-9383-f8d59760f09a",
+      "code": "CHN-OMR",
+      "name": "OMR - Tidel Park / Taramani",
+      "zone": "IT Corridor",
+      "latitude": 12.9896,
+      "longitude": 80.2496,
+      "road_capacity": 2200,
+      "speed_limit_kmh": 60.0,
+      "is_active": true,
+      "created_at": "2026-11-30T15:10:16.466781Z"
+    },
+    {
+      "id": "b6c2e2c7-fe8e-4489-8c07-13daab283e5b",
+      "code": "CHN-KOY",
+      "name": "Koyambedu CMBT Junction",
+      "zone": "West",
+      "latitude": 13.0694,
+      "longitude": 80.1948,
+      "road_capacity": 2600,
+      "speed_limit_kmh": 50.0,
+      "is_active": true,
+      "created_at": "2026-11-30T15:10:16.466781Z"
+    },
+    {
+      "id": "112633c7-fc6c-41c5-b376-169d7e0699b2",
+      "code": "CHN-VEL",
+      "name": "Velachery Vijayanagar Junction",
+      "zone": "South",
+      "latitude": 12.9756,
+      "longitude": 80.2207,
+      "road_capacity": 1800,
+      "speed_limit_kmh": 50.0,
+      "is_active": true,
+      "created_at": "2026-11-30T15:10:16.466781Z"
+    },
+    {
+      "id": "a021bd5a-fb90-488f-a868-645c19e2500d",
+      "code": "CHN-ADY",
+      "name": "Adyar Madhya Kailash",
+      "zone": "South-East",
+      "latitude": 13.0063,
+      "longitude": 80.2465,
+      "road_capacity": 2000,
+      "speed_limit_kmh": 50.0,
+      "is_active": true,
+      "created_at": "2026-11-30T15:10:16.466781Z"
+    },
+    {
+      "id": "e0a2aeb7-6ff0-4ef2-bf0e-ff0bb06dcc32",
+      "code": "CHN-POR",
+      "name": "Porur Toll & Mount-Poonamallee Rd",
+      "zone": "South-West",
+      "latitude": 13.0382,
+      "longitude": 80.1565,
+      "road_capacity": 2100,
+      "speed_limit_kmh": 60.0,
+      "is_active": true,
+      "created_at": "2026-11-30T15:10:16.466781Z"
+    },
+    {
+      "id": "134350a7-86c2-44c5-b49d-495a52b6f9a7",
+      "code": "CHN-PAR",
+      "name": "Parrys Corner / Broadway",
+      "zone": "North-Central",
+      "latitude": 13.0902,
+      "longitude": 80.2865,
+      "road_capacity": 1700,
+      "speed_limit_kmh": 40.0,
+      "is_active": true,
+      "created_at": "2026-11-30T15:10:16.466781Z"
+    },
+    {
+      "id": "fb3f808d-007f-4714-abd5-2ccbe6dc89c6",
+      "code": "CHN-TAM",
+      "name": "Tambaram Sanatorium - GST Road",
+      "zone": "Outer South",
+      "latitude": 12.9367,
+      "longitude": 80.1286,
+      "road_capacity": 2300,
+      "speed_limit_kmh": 65.0,
+      "is_active": true,
+      "created_at": "2026-11-30T15:10:16.466781Z"
+    }
+  ]
+}

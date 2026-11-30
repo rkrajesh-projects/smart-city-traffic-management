@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-30T15:10:16.523906+00:00",
+  "items": [
+    {
+      "id": "687bf442-b091-4d8a-a9e8-9bc191dfc24e",
+      "user_id": null,
+      "category": "critical_incident",
+      "severity": "critical",
+      "title": "Critical Incident: Koyambedu CMBT Junction",
+      "message": "INC-CHN-1001 (Road Accident) is In Progress near Koyambedu flyover ramp.",
+      "read_by": [],
+      "created_at": "2026-11-30T13:10:16.439135Z"
+    },
+    {
+      "id": "4a4dfcec-866c-4bea-ad6e-b7723164162d",
+      "user_id": null,
+      "category": "high_congestion",
+      "severity": "warning",
+      "title": "High Congestion: Anna Salai - Guindy Flyover",
+      "message": "Simulated telemetry indicates peak-hour congestion above 75%.",
+      "read_by": [],
+      "created_at": "2026-11-30T14:45:16.439135Z"
+    }
+  ]
+}

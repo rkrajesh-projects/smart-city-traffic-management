@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-30T15:10:16.498060+00:00",
+  "items": [
+    {
+      "id": "0839e9f0-5504-483f-9d1d-282b77ca7626",
+      "incident_code": "INC-CHN-1001",
+      "location_id": "b6c2e2c7-fe8e-4489-8c07-13daab283e5b",
+      "location_name": "Koyambedu CMBT Junction",
+      "reported_by_id": "system-seed",
+      "reported_by_name": "Traffic Control Demo Seed",
+      "incident_type": "Road Accident",
+      "severity": "Critical",
+      "status": "In Progress",
+      "description": "Multi-vehicle minor collision near Koyambedu flyover ramp slowing inbound buses.",
+      "resolution_note": null,
+      "reported_at": "2026-11-30T13:10:16.439135Z",
+      "updated_at": "2026-11-30T13:10:16.439135Z",
+      "resolved_at": null
+    },
+    {
+      "id": "2de65d90-5250-4e19-a23e-8f0f0a6a365c",
+      "incident_code": "INC-CHN-1002",
+      "location_id": "8b7b7eac-3bbe-47d6-9383-f8d59760f09a",
+      "location_name": "OMR - Tidel Park / Taramani",
+      "reported_by_id": "system-seed",
+      "reported_by_name": "Traffic Control Demo Seed",
+      "incident_type": "Traffic Signal Failure",
+      "severity": "High",
+      "status": "Under Investigation",
+      "description": "Adaptive traffic controller offline at Tidel Park signal; manual traffic police deployed.",
+      "resolution_note": null,
+      "reported_at": "2026-11-30T13:55:16.439135Z",
+      "updated_at": "2026-11-30T13:55:16.439135Z",
+      "resolved_at": null
+    },
+    {
+      "id": "a15b166b-d290-4cea-ae4b-634e0878d3ae",
+      "incident_code": "INC-CHN-1003",
+      "location_id": "112633c7-fc6c-41c5-b376-169d7e0699b2",
+      "location_name": "Velachery Vijayanagar Junction",
+      "reported_by_id": "system-seed",
+      "reported_by_name": "Traffic Control Demo Seed",
+      "incident_type": "Road Construction",
+      "severity": "Medium",
+      "status": "Reported",
+      "description": "Stormwater drain utility repair occupying one southbound lane near Vijayanagar.",
+      "resolution_note": null,
+      "reported_at": "2026-11-30T14:35:16.439135Z",
+      "updated_at": "2026-11-30T14:35:16.439135Z",
+      "resolved_at": null
+    },
+    {
+      "id": "61710129-aec7-4bb5-989f-ba5708a78cdc",
+      "incident_code": "INC-CHN-1004",
+      "location_id": "a021bd5a-fb90-488f-a868-645c19e2500d",
+      "location_name": "Adyar Madhya Kailash",
+      "reported_by_id": "system-seed",
+      "reported_by_name": "Traffic Control Demo Seed",
+      "incident_type": "Vehicle Breakdown",
+      "severity": "Low",
+      "status": "Resolved",
+      "description": "Stalled goods carrier near Madhya Kailash cleared by recovery crane.",
+      "resolution_note": "Vehicle towed to service bay; all lanes reopened.",
+      "reported_at": "2026-11-30T10:10:16.439135Z",
+      "updated_at": "2026-11-30T11:30:16.439135Z",
+      "resolved_at": "2026-11-30T11:30:16.439135Z"
+    }
+  ]
+}
