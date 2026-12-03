@@ -25,24 +25,25 @@ Validates YAML and JSON structure of `docker-compose.yml`, `prometheus.yml`, `al
 
 ### Option A: Local Development on Windows 10/11 (PowerShell)
 
-1. **Create `.env` from template:**
+1. **Create `.env` from template (from the repository root):**
    ```powershell
-   cd c:\sem5\Devops\smart-city-traffic-management
+   cd <path-to-repo>\smart-city-traffic-management
    Copy-Item .env.example .env
-   # Edit .env to set JWT_SECRET_KEY and INITIAL_ADMIN_PASSWORD
+   Copy-Item frontend\.env.example frontend\.env
+   # Edit .env to set JWT_SECRET_KEY and INITIAL_ADMIN_PASSWORD if needed
    ```
 2. **Start Backend (Terminal 1):**
    ```powershell
-   cd c:\sem5\Devops\smart-city-traffic-management\backend
-   python -m venv .venv
-   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-   .\.venv\Scripts\python.exe -m app.seed
-   .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+   cd <path-to-repo>\smart-city-traffic-management\backend
+   py -3.11 -m venv venv
+   .\venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\venv\Scripts\python.exe -m app.seed
+   .\venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
    ```
 3. **Start Frontend (Terminal 2):**
    ```powershell
-   cd c:\sem5\Devops\smart-city-traffic-management\frontend
-   npm install
+   cd <path-to-repo>\smart-city-traffic-management\frontend
+   npm ci
    npm run dev
    ```
 4. **Access:**
