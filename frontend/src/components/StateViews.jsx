@@ -1,20 +1,20 @@
-import { AlertTriangle, Inbox, RefreshCw } from 'lucide-react';
+﻿import { AlertTriangle, Inbox, RefreshCw } from 'lucide-react';
 
 export function LoadingPanel({ label = 'Loading live control-room data...' }) {
   return (
     <div
       role="status"
       aria-label={label}
-      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-control-card p-6 space-y-4 animate-pulse"
+      className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-control-card p-6 space-y-4 animate-pulse"
     >
       <div className="flex items-center justify-between">
-        <div className="h-4 w-48 rounded bg-slate-200 dark:bg-slate-800" />
-        <div className="h-4 w-24 rounded bg-slate-200 dark:bg-slate-800" />
+        <div className="h-4 w-48 rounded bg-slate-200 dark:bg-zinc-900" />
+        <div className="h-4 w-24 rounded bg-slate-200 dark:bg-zinc-900" />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="h-24 rounded-xl bg-slate-200 dark:bg-slate-800/80" />
-        <div className="h-24 rounded-xl bg-slate-200 dark:bg-slate-800/80" />
-        <div className="h-24 rounded-xl bg-slate-200 dark:bg-slate-800/80" />
+        <div className="h-24 rounded-xl bg-slate-200 dark:bg-zinc-900/80" />
+        <div className="h-24 rounded-xl bg-slate-200 dark:bg-zinc-900/80" />
+        <div className="h-24 rounded-xl bg-slate-200 dark:bg-zinc-900/80" />
       </div>
       <p className="text-xs text-slate-500 dark:text-slate-400">{label}</p>
     </div>
@@ -50,8 +50,8 @@ export function ErrorBanner({ message, onRetry }) {
 
 export function EmptyState({ title, description, action }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-control-surface/50 px-6 py-12 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 mb-3">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 dark:border-zinc-700 bg-white/50 dark:bg-control-surface/50 px-6 py-12 text-center">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 dark:bg-zinc-900 text-slate-500 dark:text-slate-400 mb-3">
         <Inbox className="h-6 w-6" />
       </div>
       <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">{title}</h3>

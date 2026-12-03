@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+﻿import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Activity, Plus, RefreshCw, Search, Trash2, Zap } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -166,7 +166,7 @@ export function MonitoringPage() {
             className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
               autoRefresh
                 ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-500'
-                : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-control-card'
+                : 'border-slate-300 dark:border-zinc-700 bg-white dark:bg-control-card'
             }`}
           >
             {autoRefresh ? 'Live Polling: ON (10s)' : 'Live Polling: OFF'}
@@ -174,7 +174,7 @@ export function MonitoringPage() {
           <button
             type="button"
             onClick={() => loadLocations(false)}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-control-card px-3.5 py-2 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-control-card px-3.5 py-2 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-900 transition"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Refresh
@@ -204,7 +204,7 @@ export function MonitoringPage() {
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-control-card p-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-control-card p-4">
         <div className="relative">
           <Search className="h-4 w-4 absolute left-3.5 top-3 text-slate-400" />
           <input
@@ -213,7 +213,7 @@ export function MonitoringPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by corridor name, code, or zone..."
-            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg pl-10 pr-3 py-2 text-sm focus:border-cyan-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg pl-10 pr-3 py-2 text-sm focus:border-cyan-500 focus:outline-none"
           />
         </div>
 
@@ -221,7 +221,7 @@ export function MonitoringPage() {
           aria-label="Filter by zone"
           value={zoneFilter}
           onChange={(e) => setZoneFilter(e.target.value)}
-          className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm focus:border-cyan-500 focus:outline-none"
+          className="rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm focus:border-cyan-500 focus:outline-none"
         >
           <option value="">All Zones</option>
           {zones.map((z) => (
@@ -235,7 +235,7 @@ export function MonitoringPage() {
           aria-label="Filter by congestion level"
           value={levelFilter}
           onChange={(e) => setLevelFilter(e.target.value)}
-          className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm focus:border-cyan-500 focus:outline-none"
+          className="rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm focus:border-cyan-500 focus:outline-none"
         >
           <option value="">All Congestion Levels</option>
           <option value="Low">Low</option>
@@ -251,10 +251,10 @@ export function MonitoringPage() {
           description="Try clearing your search or status filter."
         />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-control-card">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-control-card">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr className="border-b border-slate-200 dark:border-zinc-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <th className="px-5 py-3.5">Corridor</th>
                 <th className="px-4 py-3.5">Zone</th>
                 <th className="px-4 py-3.5">Vehicles</th>
@@ -266,11 +266,11 @@ export function MonitoringPage() {
                 {isAdmin && <th className="px-4 py-3.5 text-right">Actions</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800/70">
+            <tbody className="divide-y divide-slate-200 dark:divide-zinc-800/70">
               {filtered.map(({ location, latest_reading, active_incidents }) => (
                 <tr
                   key={location.id}
-                  className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"
+                  className="hover:bg-slate-50 dark:hover:bg-zinc-900/40 transition"
                 >
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-2">
@@ -278,31 +278,31 @@ export function MonitoringPage() {
                       <div>
                         <p className="font-semibold">{location.name}</p>
                         <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                          {location.code} · {active_incidents} open incidents
+                          {location.code} Â· {active_incidents} open incidents
                         </p>
                       </div>
                     </div>
                   </td>
                   <td className="px-4 py-4 text-xs">{location.zone}</td>
                   <td className="px-4 py-4 font-mono">
-                    {latest_reading ? latest_reading.vehicle_count.toLocaleString() : '—'}
+                    {latest_reading ? latest_reading.vehicle_count.toLocaleString() : 'â€”'}
                   </td>
                   <td className="px-4 py-4 font-mono">
-                    {latest_reading ? `${latest_reading.avg_speed_kmh} km/h` : '—'}
+                    {latest_reading ? `${latest_reading.avg_speed_kmh} km/h` : 'â€”'}
                   </td>
                   <td className="px-4 py-4 font-mono">{location.road_capacity.toLocaleString()}</td>
                   <td className="px-4 py-4 font-mono font-semibold">
-                    {latest_reading ? `${latest_reading.congestion_pct.toFixed(1)}%` : '—'}
+                    {latest_reading ? `${latest_reading.congestion_pct.toFixed(1)}%` : 'â€”'}
                   </td>
                   <td className="px-4 py-4">
                     {latest_reading ? (
                       <CongestionBadge level={latest_reading.congestion_level} />
                     ) : (
-                      '—'
+                      'â€”'
                     )}
                   </td>
                   <td className="px-4 py-4">
-                    <span className="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">
+                    <span className="rounded-md bg-slate-100 dark:bg-zinc-900 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">
                       {latest_reading?.data_source || 'simulated'}
                     </span>
                   </td>
@@ -330,11 +330,11 @@ export function MonitoringPage() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
         >
           <form
             onSubmit={handleCreateLocation}
-            className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-control-card p-6 shadow-2xl space-y-4"
+            className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-control-card p-6 shadow-2xl space-y-4"
           >
             <h2 className="text-lg font-bold">Add Traffic Corridor</h2>
             <div className="grid grid-cols-2 gap-3">
@@ -344,7 +344,7 @@ export function MonitoringPage() {
                   required
                   value={newLoc.code}
                   onChange={(e) => setNewLoc({ ...newLoc, code: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -353,7 +353,7 @@ export function MonitoringPage() {
                   required
                   value={newLoc.zone}
                   onChange={(e) => setNewLoc({ ...newLoc, zone: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -363,7 +363,7 @@ export function MonitoringPage() {
                 required
                 value={newLoc.name}
                 onChange={(e) => setNewLoc({ ...newLoc, name: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -375,7 +375,7 @@ export function MonitoringPage() {
                   required
                   value={newLoc.latitude}
                   onChange={(e) => setNewLoc({ ...newLoc, latitude: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -386,7 +386,7 @@ export function MonitoringPage() {
                   required
                   value={newLoc.longitude}
                   onChange={(e) => setNewLoc({ ...newLoc, longitude: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -396,7 +396,7 @@ export function MonitoringPage() {
                   required
                   value={newLoc.road_capacity}
                   onChange={(e) => setNewLoc({ ...newLoc, road_capacity: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -406,7 +406,7 @@ export function MonitoringPage() {
                   required
                   value={newLoc.speed_limit_kmh}
                   onChange={(e) => setNewLoc({ ...newLoc, speed_limit_kmh: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -414,7 +414,7 @@ export function MonitoringPage() {
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm"
+                className="rounded-xl border border-slate-300 dark:border-zinc-700 px-4 py-2 text-sm"
               >
                 Cancel
               </button>

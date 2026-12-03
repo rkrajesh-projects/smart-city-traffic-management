@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+﻿import { useCallback, useEffect, useState } from 'react';
 import { RefreshCw, SlidersHorizontal, TrendingUp } from 'lucide-react';
 import {
   CartesianGrid,
@@ -92,7 +92,7 @@ export function TrafficTrendsPage() {
             className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
               autoRefresh
                 ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-500'
-                : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-control-card'
+                : 'border-slate-300 dark:border-zinc-700 bg-white dark:bg-control-card'
             }`}
           >
             {autoRefresh ? 'Live Polling: ON (10s)' : 'Live Polling: OFF'}
@@ -100,7 +100,7 @@ export function TrafficTrendsPage() {
           <button
             type="button"
             onClick={() => loadTrends(false)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-control-card px-3.5 py-2 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-control-card px-3.5 py-2 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-900 transition"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Refresh
@@ -131,7 +131,7 @@ export function TrafficTrendsPage() {
       )}
 
       {/* Historical Trend Chart */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-control-card p-5 space-y-4">
+      <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-control-card p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <TrendingUp className="h-5 w-5 text-cyan-500" />
@@ -147,7 +147,7 @@ export function TrafficTrendsPage() {
             aria-label="Filter trend by corridor"
             value={selectedLocId}
             onChange={(e) => setSelectedLocId(e.target.value)}
-            className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-xs font-medium"
+            className="rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-xs font-medium"
           >
             <option value="">All Chennai Corridors</option>
             {locations.map(({ location }) => (
@@ -172,8 +172,8 @@ export function TrafficTrendsPage() {
                 <YAxis domain={[0, 100]} stroke="#94a3b8" tick={{ fontSize: 11 }} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0f172a',
-                    borderColor: '#334155',
+                    backgroundColor: '#09090b',
+                    borderColor: '#27272a',
                     borderRadius: '0.75rem',
                     color: '#f8fafc',
                     fontSize: '12px',
@@ -194,12 +194,12 @@ export function TrafficTrendsPage() {
       </div>
 
       {/* Location-Wise Congestion Statistics */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-control-card p-5 space-y-4">
+      <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-control-card p-5 space-y-4">
         <h2 className="text-base font-semibold">Location-Wise Congestion Statistics</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+              <tr className="border-b border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-slate-400">
                 <th className="pb-2.5 font-semibold">Corridor</th>
                 <th className="pb-2.5 font-semibold">Zone</th>
                 <th className="pb-2.5 font-semibold">Readings</th>
@@ -210,9 +210,9 @@ export function TrafficTrendsPage() {
                 <th className="pb-2.5 font-semibold">Latest Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800/70">
+            <tbody className="divide-y divide-slate-200 dark:divide-zinc-800/70">
               {stats.map((row) => (
-                <tr key={row.location_id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <tr key={row.location_id} className="hover:bg-slate-50 dark:hover:bg-zinc-900/40">
                   <td className="py-3 font-medium">
                     <p>{row.location_name}</p>
                     <p className="text-[11px] font-mono text-slate-400">{row.location_code}</p>
@@ -228,7 +228,7 @@ export function TrafficTrendsPage() {
                     {row.high_congestion_events}
                   </td>
                   <td className="py-3">
-                    {row.latest_level ? <CongestionBadge level={row.latest_level} /> : '—'}
+                    {row.latest_level ? <CongestionBadge level={row.latest_level} /> : 'â€”'}
                   </td>
                 </tr>
               ))}

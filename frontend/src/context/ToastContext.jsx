@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useState } from 'react';
+﻿import { createContext, useCallback, useContext, useState } from 'react';
 import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
 
 const ToastContext = createContext(null);
@@ -37,7 +37,7 @@ export function ToastProvider({ children }) {
             toast.type === 'error'
               ? 'border-rose-500/40 bg-rose-950/90 text-rose-100'
               : toast.type === 'info'
-                ? 'border-cyan-500/40 bg-slate-900/95 text-cyan-100'
+                ? 'border-cyan-500/40 bg-zinc-950/95 text-cyan-100'
                 : 'border-emerald-500/40 bg-emerald-950/90 text-emerald-100';
           const Icon =
             toast.type === 'error'

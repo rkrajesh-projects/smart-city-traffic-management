@@ -10,10 +10,10 @@ export default {
       },
       colors: {
         control: {
-          bg: '#060b14',
-          surface: '#0d1526',
-          card: '#111c32',
-          border: '#1e293b',
+          bg: '#000000',
+          surface: '#070709',
+          card: '#0c0c0f',
+          border: '#1f1f23',
         },
       },
     },

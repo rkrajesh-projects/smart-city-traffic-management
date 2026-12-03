@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+﻿import { useCallback, useEffect, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -65,18 +65,18 @@ export function Layout() {
       {/* Mobile backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-slate-950/60 lg:hidden"
+          className="fixed inset-0 z-30 bg-black/60 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-68 shrink-0 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-control-surface transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-68 shrink-0 flex flex-col border-r border-slate-200 dark:border-zinc-800 bg-white dark:bg-control-surface transition-transform duration-200 lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-zinc-800">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-500 border border-cyan-500/30">
               <Radio className="h-5 w-5" />
@@ -92,7 +92,7 @@ export function Layout() {
             type="button"
             onClick={() => setSidebarOpen(false)}
             aria-label="Close navigation"
-            className="lg:hidden rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="lg:hidden rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-zinc-900"
           >
             <X className="h-5 w-5" />
           </button>
@@ -109,7 +109,7 @@ export function Layout() {
                 `flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                   isActive
                     ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
+                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-zinc-900/70 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
                 }`
               }
             >
@@ -126,15 +126,15 @@ export function Layout() {
           ))}
         </nav>
 
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-control-card p-3">
+        <div className="p-4 border-t border-slate-200 dark:border-zinc-800 space-y-3">
+          <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-control-card p-3">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-semibold truncate">{user?.full_name}</p>
               <span
                 className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase ${
                   isAdmin
                     ? 'bg-cyan-500/20 text-cyan-600 dark:text-cyan-300'
-                    : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                    : 'bg-slate-200 dark:bg-zinc-900 text-slate-600 dark:text-slate-300'
                 }`}
               >
                 <ShieldCheck className="h-3 w-3" />
@@ -148,7 +148,7 @@ export function Layout() {
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-rose-500/10 hover:text-rose-500 hover:border-rose-500/30 transition"
+            className="w-full flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-zinc-700 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-rose-500/10 hover:text-rose-500 hover:border-rose-500/30 transition"
           >
             <LogOut className="h-4 w-4" />
             Sign Out
@@ -158,19 +158,19 @@ export function Layout() {
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-control-surface/85 backdrop-blur px-4 sm:px-6 py-3">
+        <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-slate-200 dark:border-zinc-800 bg-white/85 dark:bg-control-surface/85 backdrop-blur px-4 sm:px-6 py-3">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open navigation"
-              className="lg:hidden rounded-lg p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="lg:hidden rounded-lg p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-900"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="hidden sm:flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-700 dark:text-cyan-300">
               <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
-              Chennai Demo · Simulated Corridor Telemetry
+              Chennai Demo Â· Simulated Corridor Telemetry
             </div>
           </div>
 
@@ -179,7 +179,7 @@ export function Layout() {
               type="button"
               onClick={() => navigate('/notifications')}
               aria-label="Open notifications"
-              className="relative rounded-xl border border-slate-200 dark:border-slate-800 p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="relative rounded-xl border border-slate-200 dark:border-zinc-800 p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-900 transition"
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
@@ -192,7 +192,7 @@ export function Layout() {
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-zinc-800 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-900 transition"
             >
               {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
               <span className="hidden sm:inline">{isDark ? 'Light' : 'Dark'}</span>

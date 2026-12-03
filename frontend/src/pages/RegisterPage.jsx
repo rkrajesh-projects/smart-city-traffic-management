@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AlertCircle, Lock, Mail, Radio, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -55,7 +55,7 @@ export function RegisterPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50 dark:bg-control-bg text-slate-900 dark:text-slate-100">
-      <div className="w-full max-w-md space-y-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-control-card p-8 shadow-xl">
+      <div className="w-full max-w-md space-y-6 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-control-card p-8 shadow-xl">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-500 border border-cyan-500/30">
             <Radio className="h-5 w-5" />
@@ -95,7 +95,7 @@ export function RegisterPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Ramesh M"
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg pl-10 pr-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg pl-10 pr-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none"
               />
             </div>
           </div>
@@ -116,7 +116,7 @@ export function RegisterPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ramesh@example.com"
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg pl-10 pr-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg pl-10 pr-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none"
               />
             </div>
           </div>
@@ -137,7 +137,7 @@ export function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="At least 8 characters"
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg pl-10 pr-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg pl-10 pr-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none"
               />
             </div>
           </div>
@@ -158,7 +158,7 @@ export function RegisterPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-enter password"
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg pl-10 pr-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg pl-10 pr-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none"
               />
             </div>
           </div>

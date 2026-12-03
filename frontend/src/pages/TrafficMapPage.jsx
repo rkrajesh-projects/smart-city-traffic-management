@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+﻿import { useCallback, useEffect, useState } from 'react';
 import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet';
 import { AlertOctagon, MapPin, RefreshCw } from 'lucide-react';
 import { api } from '../services/api';
@@ -78,7 +78,7 @@ export function TrafficMapPage() {
         <button
           type="button"
           onClick={loadMapData}
-          className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-control-card px-4 py-2 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-control-card px-4 py-2 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-900 transition"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Refresh Map
@@ -86,24 +86,24 @@ export function TrafficMapPage() {
       </div>
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-control-card px-4 py-3 text-xs">
+      <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-control-card px-4 py-3 text-xs">
         <span className="font-semibold text-slate-500 dark:text-slate-400">Corridor Status:</span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded-full bg-emerald-500" /> Low (&lt;40%)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-full bg-amber-500" /> Medium (40–69%)
+          <span className="h-3 w-3 rounded-full bg-amber-500" /> Medium (40â€“69%)
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded-full bg-rose-500" /> High (70%+)
         </span>
         <span className="inline-flex items-center gap-1.5 sm:ml-auto text-amber-500 font-medium">
-          Simulated Corridor Telemetry · OpenStreetMap
+          Simulated Corridor Telemetry Â· OpenStreetMap
         </span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 h-[500px] overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 shadow-lg">
+        <div className="lg:col-span-2 h-[500px] overflow-hidden rounded-2xl border border-slate-200 dark:border-zinc-800 bg-black shadow-lg">
           <MapContainer
             center={CHENNAI_CENTER}
             zoom={11}
@@ -136,12 +136,12 @@ export function TrafficMapPage() {
                     <div className="text-slate-900 space-y-1 min-w-[180px]">
                       <p className="font-bold text-sm">{entry.location.name}</p>
                       <p className="text-xs text-slate-600">
-                        {entry.location.code} · {entry.location.zone}
+                        {entry.location.code} Â· {entry.location.zone}
                       </p>
                       {entry.latest_reading && (
                         <p className="text-xs">
                           Congestion: <strong>{entry.latest_reading.congestion_pct}%</strong> (
-                          {entry.latest_reading.congestion_level}) ·{' '}
+                          {entry.latest_reading.congestion_level}) Â·{' '}
                           {entry.latest_reading.avg_speed_kmh} km/h
                         </p>
                       )}
@@ -180,10 +180,10 @@ export function TrafficMapPage() {
                   <Popup>
                     <div className="text-slate-900 space-y-1">
                       <p className="font-bold text-xs">
-                        {inc.incident_code} · {inc.incident_type}
+                        {inc.incident_code} Â· {inc.incident_type}
                       </p>
                       <p className="text-xs">
-                        Severity: <strong>{inc.severity}</strong> · Status: {inc.status}
+                        Severity: <strong>{inc.severity}</strong> Â· Status: {inc.status}
                       </p>
                       <p className="text-xs text-slate-600">{inc.description}</p>
                     </div>
@@ -195,7 +195,7 @@ export function TrafficMapPage() {
         </div>
 
         {/* Selected Corridor Inspector */}
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-control-card p-5 space-y-4">
+        <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-control-card p-5 space-y-4">
           <div className="flex items-center gap-2 text-cyan-500">
             <MapPin className="h-5 w-5" />
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
@@ -209,14 +209,14 @@ export function TrafficMapPage() {
                 <p className="text-xs font-mono text-cyan-500">{selectedCorridor.location.code}</p>
                 <h3 className="text-lg font-bold">{selectedCorridor.location.name}</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Zone: {selectedCorridor.location.zone} ·{' '}
+                  Zone: {selectedCorridor.location.zone} Â·{' '}
                   {selectedCorridor.location.latitude.toFixed(4)},{' '}
                   {selectedCorridor.location.longitude.toFixed(4)}
                 </p>
               </div>
 
               {selectedCorridor.latest_reading && (
-                <div className="grid grid-cols-2 gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-control-bg p-3.5 text-xs">
+                <div className="grid grid-cols-2 gap-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-control-bg p-3.5 text-xs">
                   <div>
                     <p className="text-slate-500 dark:text-slate-400">Congestion</p>
                     <div className="mt-1 flex items-center gap-2">
@@ -261,7 +261,7 @@ export function TrafficMapPage() {
                     {selectedIncidents.map((inc) => (
                       <div
                         key={inc.id}
-                        className="rounded-xl border border-slate-200 dark:border-slate-800 p-2.5 text-xs space-y-1"
+                        className="rounded-xl border border-slate-200 dark:border-zinc-800 p-2.5 text-xs space-y-1"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono font-semibold text-cyan-500">

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+﻿import { useCallback, useEffect, useState } from 'react';
 import { Bell, Check, CheckCheck } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 import { api } from '../services/api';
@@ -78,7 +78,7 @@ export function NotificationsPage() {
             className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
               unreadOnly
                 ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-500'
-                : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-control-card'
+                : 'border-slate-300 dark:border-zinc-700 bg-white dark:bg-control-card'
             }`}
           >
             {unreadOnly ? 'Showing Unread Only' : 'Show Unread Only'}
@@ -110,12 +110,12 @@ export function NotificationsPage() {
               key={note.id}
               className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border p-4 transition ${
                 note.is_read
-                  ? 'border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-control-surface/60 opacity-75'
+                  ? 'border-slate-200 dark:border-zinc-800 bg-white/60 dark:bg-control-surface/60 opacity-75'
                   : 'border-cyan-500/30 bg-white dark:bg-control-card shadow-sm'
               }`}
             >
               <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-cyan-500">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-zinc-900 text-cyan-500">
                   <Bell className="h-4 w-4" />
                 </div>
                 <div className="space-y-1">
@@ -143,7 +143,7 @@ export function NotificationsPage() {
                 <button
                   type="button"
                   onClick={() => handleMarkRead(note.id)}
-                  className="inline-flex items-center gap-1.5 self-start sm:self-center rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0"
+                  className="inline-flex items-center gap-1.5 self-start sm:self-center rounded-xl border border-slate-300 dark:border-zinc-700 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-900 transition shrink-0"
                 >
                   <Check className="h-3.5 w-3.5" />
                   Mark Read

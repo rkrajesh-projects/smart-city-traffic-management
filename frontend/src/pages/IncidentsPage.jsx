@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+﻿import { useCallback, useEffect, useState } from 'react';
 import { AlertOctagon, Eye, Plus, Search, Trash2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -158,7 +158,7 @@ export function IncidentsPage() {
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-control-card p-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-control-card p-4">
         <div className="relative">
           <Search className="h-4 w-4 absolute left-3.5 top-3 text-slate-400" />
           <input
@@ -167,14 +167,14 @@ export function IncidentsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search incident code, type, or location..."
-            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg pl-10 pr-3 py-2 text-sm focus:border-cyan-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg pl-10 pr-3 py-2 text-sm focus:border-cyan-500 focus:outline-none"
           />
         </div>
         <select
           aria-label="Filter by status"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+          className="rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
         >
           <option value="">All Statuses</option>
           {STATUSES.map((s) => (
@@ -187,7 +187,7 @@ export function IncidentsPage() {
           aria-label="Filter by severity"
           value={severityFilter}
           onChange={(e) => setSeverityFilter(e.target.value)}
-          className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+          className="rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
         >
           <option value="">All Severities</option>
           {SEVERITIES.map((s) => (
@@ -208,10 +208,10 @@ export function IncidentsPage() {
           description="No traffic incidents match the current filters."
         />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-control-card">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-control-card">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr className="border-b border-slate-200 dark:border-zinc-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <th className="px-5 py-3.5">Incident ID</th>
                 <th className="px-4 py-3.5">Type & Description</th>
                 <th className="px-4 py-3.5">Location</th>
@@ -221,9 +221,9 @@ export function IncidentsPage() {
                 <th className="px-4 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800/70">
+            <tbody className="divide-y divide-slate-200 dark:divide-zinc-800/70">
               {incidents.map((inc) => (
-                <tr key={inc.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <tr key={inc.id} className="hover:bg-slate-50 dark:hover:bg-zinc-900/40">
                   <td className="px-5 py-4 font-mono text-xs font-semibold text-cyan-500">
                     {inc.incident_code}
                   </td>
@@ -281,11 +281,11 @@ export function IncidentsPage() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
         >
           <form
             onSubmit={handleReportIncident}
-            className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-control-card p-6 shadow-2xl space-y-4"
+            className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-control-card p-6 shadow-2xl space-y-4"
           >
             <div className="flex items-center gap-2 text-rose-500">
               <AlertOctagon className="h-5 w-5" />
@@ -300,7 +300,7 @@ export function IncidentsPage() {
                 required
                 value={form.location_id}
                 onChange={(e) => setForm({ ...form, location_id: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
               >
                 {locations.map(({ location }) => (
                   <option key={location.id} value={location.id}>
@@ -316,7 +316,7 @@ export function IncidentsPage() {
                 <select
                   value={form.incident_type}
                   onChange={(e) => setForm({ ...form, incident_type: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
                 >
                   {INCIDENT_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -330,7 +330,7 @@ export function IncidentsPage() {
                 <select
                   value={form.severity}
                   onChange={(e) => setForm({ ...form, severity: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
                 >
                   {SEVERITIES.map((s) => (
                     <option key={s} value={s}>
@@ -350,7 +350,7 @@ export function IncidentsPage() {
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
                 placeholder="Describe lane blockage, hazard, or traffic impact..."
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
               />
             </div>
 
@@ -358,7 +358,7 @@ export function IncidentsPage() {
               <button
                 type="button"
                 onClick={() => setShowReportModal(false)}
-                className="rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm"
+                className="rounded-xl border border-slate-300 dark:border-zinc-700 px-4 py-2 text-sm"
               >
                 Cancel
               </button>
@@ -379,9 +379,9 @@ export function IncidentsPage() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
         >
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-control-card p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-control-card p-6 shadow-2xl space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-xs font-mono font-semibold text-cyan-500">
@@ -389,7 +389,7 @@ export function IncidentsPage() {
                 </p>
                 <h2 className="text-lg font-bold">{selectedIncident.incident_type}</h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {selectedIncident.location_name} · Reported by {selectedIncident.reported_by_name}
+                  {selectedIncident.location_name} Â· Reported by {selectedIncident.reported_by_name}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -398,7 +398,7 @@ export function IncidentsPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-control-bg p-3.5 text-sm">
+            <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-control-bg p-3.5 text-sm">
               {selectedIncident.description}
             </div>
 
@@ -411,7 +411,7 @@ export function IncidentsPage() {
             {isAdmin && (
               <form
                 onSubmit={handleUpdateStatus}
-                className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800"
+                className="space-y-3 pt-2 border-t border-slate-200 dark:border-zinc-800"
               >
                 <p className="text-xs font-semibold uppercase tracking-wider text-cyan-500">
                   Admin Status Control
@@ -420,7 +420,7 @@ export function IncidentsPage() {
                   aria-label="Incident workflow status"
                   value={statusUpdate.status}
                   onChange={(e) => setStatusUpdate({ ...statusUpdate, status: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
                 >
                   {STATUSES.map((s) => (
                     <option key={s} value={s}>
@@ -435,7 +435,7 @@ export function IncidentsPage() {
                     setStatusUpdate({ ...statusUpdate, resolution_note: e.target.value })
                   }
                   placeholder="Optional dispatch / resolution note"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-control-bg px-3 py-2 text-sm"
                 />
                 <div className="flex justify-end gap-2">
                   <button
@@ -453,7 +453,7 @@ export function IncidentsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedIncident(null)}
-                className="rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2 text-xs font-semibold"
+                className="rounded-xl border border-slate-300 dark:border-zinc-700 px-4 py-2 text-xs font-semibold"
               >
                 Close
               </button>
